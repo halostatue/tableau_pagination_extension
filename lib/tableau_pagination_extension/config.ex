@@ -28,7 +28,8 @@ defmodule TableauPaginationExtension.Config do
     end
   end
 
-  defp validate_collections(collections), do: Enum.reduce_while(collections, %{}, &validate_collection/2)
+  defp validate_collections(collections),
+    do: Enum.reduce_while(collections, %{}, &validate_collection/2)
 
   defp validate_collection({key, opts}, collections) when is_list(opts),
     do: validate_collection({key, Map.new(opts)}, collections)

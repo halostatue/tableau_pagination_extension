@@ -1,13 +1,12 @@
 defmodule TableauPaginationExtension.MixProject do
   use Mix.Project
 
-  @app :tableau_pagination_extension
   @project_url "https://github.com/halostatue/tableau_pagination_extension"
-  @version "1.0.0"
+  @version "1.0.1"
 
   def project do
     [
-      app: @app,
+      app: :tableau_pagination_extension,
       description: "A Tableau extension for paginating collection indexes",
       version: @version,
       source_url: @project_url,
@@ -22,16 +21,17 @@ defmodule TableauPaginationExtension.MixProject do
       elixirc_paths: elixirc_paths(Mix.env()),
       dialyzer: [
         plt_add_apps: [:mix],
-        plt_local_path: "priv/plts/project.plt",
-        plt_core_path: "priv/plts/core.plt"
+        plt_local_path: "priv/plts/project",
+        plt_core_path: "priv/plts/core"
+      ],
+      hex: [
+        ignore_advisories: hex_ignore_advisories()
       ]
     ]
   end
 
   def application do
-    [
-      extra_applications: [:logger]
-    ]
+    [extra_applications: [:logger]]
   end
 
   def cli do
@@ -53,7 +53,7 @@ defmodule TableauPaginationExtension.MixProject do
     [
       maintainers: "Austin Ziegler",
       licenses: ["Apache-2.0"],
-      files: ~w(lib .formatter.exs mix.exs *.md),
+      files: ~w(lib .formatter.exs mix.exs *.md guides),
       links: %{
         "Source" => @project_url,
         "Issues" => @project_url <> "/issues"
@@ -63,32 +63,30 @@ defmodule TableauPaginationExtension.MixProject do
 
   defp deps do
     [
-      {:tableau, "~> 0.28"},
+      {:tableau, "~> 0.30", optional: true},
+      {:mdex, "~> 0.14", optional: true},
+      {:castore, "~> 1.0", only: [:test]},
       {:credo, "~> 1.0", only: [:dev, :test], runtime: false},
       {:dialyxir, "~> 1.4", only: [:dev, :test], runtime: false},
-      {:excoveralls, "~> 0.18", only: [:test]},
       {:ex_doc, "~> 0.29", only: [:dev, :test], runtime: false},
-      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false}
+      {:excoveralls, "~> 0.18", only: [:dev, :test]},
+      {:quokka, "~> 2.6", only: [:dev, :test], runtime: false},
+      {:sobelow, "~> 0.14", only: [:dev, :test]},
+      {:usage_rules, "~> 1.3", only: [:dev, :test]}
     ]
   end
 
   defp docs do
     [
-      main: "TableauPaginationExtension",
+      main: "readme",
       extras: [
         "README.md",
-        "guides/paginating-tags.md": [
-          filename: "paginating-tags",
-          title: "Paginating Tags"
-        ],
+        "guides/paginating-tags.md": [filename: "paginating-tags", title: "Paginating Tags"],
         "CONTRIBUTING.md": [filename: "CONTRIBUTING", title: "Contributing"],
         "CODE_OF_CONDUCT.md": [filename: "CODE_OF_CONDUCT", title: "Code of Conduct"],
         "CHANGELOG.md": [filename: "CHANGELOG", title: "CHANGELOG"],
         "LICENCE.md": [filename: "LICENCE", title: "Licence"],
-        "licences/APACHE-2.0.txt": [
-          filename: "APACHE-2.0",
-          title: "Apache License, version 2.0"
-        ],
+        "licences/APACHE-2.0.txt": [filename: "APACHE-2.0", title: "Apache License, version 2.0"],
         "licences/dco.txt": [filename: "dco", title: "Developer Certificate of Origin"]
       ],
       groups_for_extras: [
@@ -96,7 +94,7 @@ defmodule TableauPaginationExtension.MixProject do
       ],
       source_ref: "v#{@version}",
       source_url: @project_url,
-      canonical: "https://hexdocs.pm/#{@app}"
+      canonical: "https://tableau-pagination-extension.hexdocs.pm/"
     ]
   end
 
@@ -104,5 +102,9 @@ defmodule TableauPaginationExtension.MixProject do
     [
       tool: ExCoveralls
     ]
+  end
+
+  defp hex_ignore_advisories do
+    []
   end
 end

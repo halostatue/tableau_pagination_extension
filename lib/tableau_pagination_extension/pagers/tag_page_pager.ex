@@ -46,7 +46,12 @@ defmodule TableauPaginationExtension.TagPagePager do
   defp build_tag_pages({tag, items}, opts) do
     items
     |> Pager.sort_collection(opts.sort)
-    |> Pager.build_pages(opts.per_page, build_tag_permalink(opts.permalink, tag), opts.layout, opts.template)
+    |> Pager.build_pages(
+      opts.per_page,
+      build_tag_permalink(opts.permalink, tag),
+      opts.layout,
+      opts.template
+    )
   end
 
   defp build_tag_permalink(permalink, %{slug: slug}) do

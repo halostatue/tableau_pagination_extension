@@ -46,7 +46,12 @@ defmodule TableauPaginationExtension.MapPagePager do
   defp build_key_pages({key, items}, opts) do
     items
     |> Pager.sort_collection(opts.sort)
-    |> Pager.build_pages(opts.per_page, build_key_permalink(opts.permalink, key), opts.layout, opts.template)
+    |> Pager.build_pages(
+      opts.per_page,
+      build_key_permalink(opts.permalink, key),
+      opts.layout,
+      opts.template
+    )
   end
 
   defp build_key_permalink(permalink, key) do
