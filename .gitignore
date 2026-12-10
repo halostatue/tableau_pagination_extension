@@ -1,10 +1,12 @@
 .ez
+/.config/styles/config/grammars
 /.elixir_ls/
 /.fetch/
 /_build/
 /cover/
 /deps/
 /doc/
+/priv/plts/
 /tmp/
 tableau_paginated_index_extension-*.tar
 erl_crash.dump

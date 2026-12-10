@@ -1,7 +1,8 @@
 # TableauPaginationExtension Usage Rules
 
 TableauPaginationExtension is a Tableau extension that automatically generates
-paginated index pages for collections like posts, pages, tags, and custom data.
+paginated index pages for collections like posts, pages, tags, and custom
+data.
 
 ## Core Behavior
 
@@ -112,7 +113,7 @@ Override with explicit `type:` or `handler:` option.
 
 ## Sorting Options
 
-### Field Name (atom)
+### Field Name Only
 
 ```elixir
 sort: :title  # ascending by title
@@ -269,8 +270,8 @@ tag_pages: [
 ]
 ```
 
-Requires `:tag` placeholder in permalink. Generates separate paginated pages for
-each tag.
+Requires `:tag` placeholder in permalink. Generates separate paginated pages
+for each tag.
 
 ### Map Index (Map Index Handler)
 
@@ -302,8 +303,8 @@ category_pages: [
 ]
 ```
 
-Requires `:key` placeholder in permalink. Generates separate paginated pages for
-each map key.
+Requires `:key` placeholder in permalink. Generates separate paginated pages
+for each map key.
 
 ## Common Patterns
 

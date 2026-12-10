@@ -19,7 +19,8 @@ defmodule TableauPaginationExtension.Pager do
   Optional callback. If not implemented, no validation is performed.
   Receives the parsed permalink map with `:first` and `:rest` keys.
   """
-  @callback validate_permalink(permalink :: %{first: nil | String.t(), rest: String.t()}) :: :ok | {:error, String.t()}
+  @callback validate_permalink(permalink :: %{first: nil | String.t(), rest: String.t()}) ::
+              :ok | {:error, String.t()}
 
   @optional_callbacks validate_permalink: 1
 

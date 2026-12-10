@@ -5,8 +5,8 @@ handlers.
 
 ## Prerequisites
 
-You must have the `Tableau.TagExtension` enabled and configured. This extension
-creates `token.tags` which maps tag maps to lists of posts.
+You must have the `Tableau.TagExtension` enabled and configured. This
+extension creates `token.tags` which maps tag maps to lists of posts.
 
 ```elixir
 config :tableau, Tableau.TagExtension,
@@ -76,9 +76,10 @@ end
 
 ## Per-Tag Post Pages
 
-To create paginated pages for each tag's posts. Because it's a post collection,
-the sort defaults to descending post date (`{:date, {:desc, Date}}`). The `:tag`
-placeholder in the permalink is replaced with each tag's slug.
+To create paginated pages for each tag's posts. Because it's a post
+collection, the sort defaults to descending post date
+(`{:date, {:desc, Date}}`). The `:tag` placeholder in the permalink is
+replaced with each tag's slug.
 
 ```elixir
 config :tableau, TableauPaginationExtension,
@@ -96,8 +97,8 @@ config :tableau, TableauPaginationExtension,
 
 ### Template Example
 
-In addition to the normal `@posts` and pagination assigns, the `@tag` assign for
-the tag being rendered is also available.
+In addition to the normal `@posts` and pagination assigns, the `@tag` assign
+for the tag being rendered is also available.
 
 ```elixir
 defmodule MyApp.TagPostsPage do
